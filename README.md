@@ -1,91 +1,40 @@
-<img src="src/lite/icons/128.png" alt="" width="52" align="left">
+<img src="src/lite/icons/128.png" alt="" width="48" align="left">
 
 # Framekit Lite
 
-**先在网页上调好，再把具体改动交给 AI 或开发同事。**
+Framekit Lite is a Chrome extension that lets you **edit a webpage visually**. Click an element to measure spacing, resize a button, or change text and colors. Copy the before-and-after values for a developer or AI assistant.
 
-[English](README.en.md) · [下载扩展](https://github.com/ashyan-0319/framekit-lite-extension/releases/latest) · [安装说明](INSTALL-CODEX.md) · [色板示例](examples/palette.json) · [隐私](PRIVACY.md) · [设计规范](docs/design.md) · [参与开发](CONTRIBUTING.md)
+It works on websites and local HTML files. Previewing changes leaves the live site untouched.
 
-Framekit 是桌面 Chrome 侧栏扩展。点选普通网页或本地 HTML 的元素，测间距、试尺寸和颜色、改文案。复制时，侧栏会把选择器、改前改后的数值和批注整理成清单。网页预览只影响当前浏览器。
+**[Download for Chrome (ZIP)](https://github.com/ashyan-0319/framekit-lite-extension/releases/download/v2.1.5/Framekit-Lite-2.1.5-Codex.zip)** · [简体中文](README.zh-CN.md)
 
-![按住 Option 或 Alt，查看两个标签之间的 14 px 间距](docs/gap.png)
+<a name="安装"></a>
 
-## 面板状态
+## Install in Chrome
 
-白底黑字表示当前选项，例如排列方向。浅蓝底蓝字表示已开启的功能，例如换行和反转，两者可同时开启。改过的输入框显示浅蓝底，点旁边的还原图标可恢复原值。黑底白字用于「复制改动点」等主要操作。
+Requires Chrome 116 or later on desktop. The interface and copied notes are in Simplified Chinese. This ZIP hasn’t been reviewed by the Chrome Web Store.
 
-## 安装
+1. Unzip the download and keep the folder somewhere permanent.
+2. Open `chrome://extensions/` and turn on **Developer mode**.
+3. Click **Load unpacked** and select the inner `Framekit-Lite` folder containing `manifest.json`.
+4. Open Chrome’s **Extensions** menu (the puzzle piece) and pin **Framekit Lite**.
 
-需要 Chrome 116 或更高版本。目前通过本地文件夹加载，未上架 Chrome 商店。在本仓库的 Releases 中下载 **Framekit-Lite-2.1.5-Codex.zip**。如果下载的是 Source code 压缩包，请先按[构建说明](CONTRIBUTING.md)生成扩展。
+**For local HTML files**, open **Framekit Lite → Details** in `chrome://extensions/` and enable **Allow access to file URLs**.
 
-**用 Codex 安装**　把 ZIP 拖入能操作本机的 Codex，发送下面这句话。
+**Using Codex?** You can also attach the ZIP to a local Codex session with computer access and ask it to install Framekit Lite using `INSTALL-CODEX.md`.
 
-> 请解压并参考 INSTALL-CODEX.md 安装 Framekit Lite，固定到 Chrome 工具栏，在 example.com 验证能否点选元素和读取参数，最后打开「快速上手」。
+## How to use it
 
-**手动安装**　解压后把内层 Framekit-Lite 文件夹保存在固定位置。打开 chrome://extensions/，开启「开发者模式」，点「加载已解压的扩展程序」，选择直接包含 manifest.json 的文件夹。只在需要本地 HTML 时开启「允许访问文件网址」。
+Open `examples/playground.html` from the unzipped folder in Chrome, then click the **Framekit Lite** toolbar icon. If the tour appears, click **跳过** (Skip) to start editing.
 
-**升级**　先备份文件夹、复制重要改动清单并导出色板。关闭侧栏，用新包替换原路径的运行文件，在扩展管理页点「重新加载」。没有自动更新。直接卸载可能丢失草稿。
+1. **Select a button.** Click **Join workshop** to see its size and styles in the side panel.
+2. **Measure the gap.** Hold **Option** on Mac or **Alt** on Windows or Linux and hover over **Details**. The red label shows a **20 px** gap when the buttons are side by side.
 
-## 跟着练一次
+   <img src="docs/playground.png" width="390" alt="Framekit Lite showing 20 pixels between Join workshop and Details">
 
-用 Chrome 打开包内的 [练习页](examples/playground.html)，点击工具栏的 Framekit 图标。首次连接时，跟随四步引导体验常用操作。最后一步点「简洁」或「专业」立即切换，「完成」只关闭引导。可从「…」→「快速上手」重看。
+3. **Try an edit.** Release the key and change **H** (height) from **36** to **44**. Press Enter, then hold **Space** on the page to compare with the original.
+4. **Share the changes.** Click **复制改动点** (Copy changes) and paste the before-and-after values into a message or AI chat. For a local file, use **另存 HTML** (Save HTML as) to save a copy.
 
-| 你想做什么 | 具体操作 |
-| --- | --- |
-| 切换面板 | 点工具栏左侧的模式名称，选择「简洁」或「专业」。默认简洁，本机会记住选择。切换保留选区、草稿和撤销记录。 |
-| 查看尺寸 | 点选 Join workshop。按 Shift 加选其他元素，切到「操作网页」可正常浏览。 |
-| 量间距 | 按住 Option 或 Alt 悬停 Details。两按钮同排时应显示 20 px。点击固定，Esc 解除。 |
-| 自动换行 | 切到「专业」，选中 Flex 父容器，在「自动布局」里点「换行」。纵向排列时显示「换列」，需要容器高度受限。可单独调列间距和行间距。 |
-| 调整样式 | 把 H 从 36 改为 44，圆角从 8 改为 22。也可以左右拖动字段标签，按住空格对照原稿。 |
-| 改文案、加批注 | 双击纯文字直接改。在属性面板末尾写下希望保留的行为或设计意图。 |
-| 交接 | 点「修改」预览清单，可生成编号截图。用「复制改动点」粘贴到对话，或通过「交给 Codex」打开预填文字的新对话。 |
-| 保留结果 | 草稿按完整网址保存在本机。关闭侧栏会撤回预览。本地 HTML 可选原文件「另存 HTML」，外链资源需自行保留。 |
+On a website, click the same toolbar icon and select any button, heading, or image to get started.
 
-## 布局与外观
-
-「简洁」保留尺寸、内边距、外观、文字和批注。选中已有的 Flex 容器还可调方向和主轴间距，网格可调列间距和行间距。下列高级功能在「专业」面板中。切回「简洁」会关闭临时参考线和宽高比锁定。
-
-![专业模式下，横向排列和换行同时启用](docs/wrap.png)
-
-点选子元素后，点击图层名旁的向上箭头选中父级。悬停在图标上可查看功能。[查看简洁面板](docs/parameters.png)
-
-| 面板 | 常用操作 |
-| --- | --- |
-| 位置 | X、Y 相对父级，默认用 CSS 位移保留原占位。单选按父级对齐，Shift 多选按选区对齐，至少三个元素可等距分布。绝对与固定定位支持靠边和拉伸。独立旋转、翻转会保留原有 transform。 |
-| 自动布局 | 普通流、纵向、横向、网格。Flex 支持反转和换行，网格支持行列数。九宫格对齐、自动分布、独立行列间距、成对或四边内边距、内容裁剪。 |
-| 尺寸 | 点 W / H 的下拉箭头选择固定尺寸、适应内容、填满父级或自动。链条按钮锁定数值编辑比例。可展开最小和最大宽高。 |
-| 外观 | 显示或隐藏、混合模式、不透明度、独立圆角、实色填充和描边。 |
-| 效果 | 点「添加效果」选择投影、内阴影、图层模糊或背景模糊。点色块改阴影颜色，点滑杆图标调偏移、模糊与扩展。每行右侧的减号只移除当前效果。 |
-| 选区颜色 | 点击色块统一替换匹配的实色。按需勾选「包含子图层」，最多 60 层。 |
-| 布局参考线 | 方格、行或列，仅在点选模式中显示，不进入草稿和 HTML。 |
-| 导出 | PNG、JPEG、WebP，支持 0.5× 至 3×。实际截取屏幕，整个选区需可见。背景及遮挡会一并保存，放大不会增加源图细节。 |
-
-网页尺寸受父容器、盒模型和原页面样式约束。填满父级使用 100%，适应内容使用 fit-content。普通流不等于自由画布。复杂嵌套变换、竖排文字、多个叠加效果和渐变无法按设计稿逐层还原。
-
-## 使用团队颜色
-
-点填充或文字色块 →「色板」→「试用示例色板」。也可以导入自己的 [JSON 文件](examples/palette.json)。色板保存在当前浏览器配置中，下次选色默认打开它。可按名称或色值搜索。点击颜色或按回车选取首个搜索结果，颜色立即生效，选色器自动关闭。选错时点「撤销」。在「自定义」中仍可预览，点「应用」确认或按 Esc 取消。
-
-```json
-{
-  "name": "Studio",
-  "colors": {
-    "Action / Primary": "#3857D6",
-    "Overlay / Dim": "#18203680"
-  }
-}
-```
-
-- 支持一个本机色板，最多 256 色、64 KiB。色值使用 #RRGGBB 或 #RRGGBBAA。名称为 1–64 个字符，可用中英文、数字、空格、点、斜杠、短横线及下划线，首尾不留空格。
-- 替换前可导出 JSON。导入、替换和移除会立即保存，取消试色不会撤销色板管理操作。移除色板会保留已应用的改动。
-- 复制清单包含选中的颜色名称和实际色值。切到「自定义」再改色会去掉该名称。导出 HTML 使用具体色值。当前没有与 Figma 或 CSS 变量建立实时绑定。
-
-## 边界与隐私
-
-默认点击图标后临时访问当前页。「记住此站」按需申请指定协议与主机的长期访问。支持常规 HTTP、HTTPS 和获准的本地 HTML。浏览器内部页、扩展商店、跨域框架内部和画布内部对象不支持。动态站点可能覆盖样式，页面脚本也可能观察到 DOM 改动。请在分享清单、截图和 HTML 前核对敏感信息。
-
-[数据和权限说明](PRIVACY.md) · [安全反馈](SECURITY.md) · [构建与测试](CONTRIBUTING.md) · [版本记录](CHANGELOG.md)
-
-## 许可状态
-
-Framekit Lite 原创部分采用 [MIT 许可](LICENSE)。选择器和拖动调参代码改编自 [DevStyle v2.7.2](https://github.com/Yashraj-sunilyadav/devstyle/releases/tag/v2.7.2)，遵循其 [MIT 许可](vendor/LICENSE.devstyle)。其余第三方代码保留各自许可，详见 [来源清单](docs/THIRD-PARTY.md) 和安装包内的 NOTICES.txt。
+[Full guide](README.en.md) · [Privacy](PRIVACY.md) · [MIT License](LICENSE)

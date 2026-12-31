@@ -1,12 +1,10 @@
 <img src="src/lite/icons/128.png" alt="" width="52" align="left">
 
-# Framekit Lite
-
-[UI conventions](docs/design.md)
+# Framekit Lite user guide
 
 **Try a design change in Chrome. Hand the exact edits to a developer or AI assistant.**
 
-[简体中文](README.md) · [Download](https://github.com/ashyan-0319/framekit-lite-extension/releases/latest) · [Installation](INSTALL-CODEX.md) · [Privacy](PRIVACY.md) · [Contributing](CONTRIBUTING.md)
+[Overview](README.md) · [简体中文](README.zh-CN.md) · [Download](https://github.com/ashyan-0319/framekit-lite-extension/releases/latest) · [Install with Codex (Chinese)](INSTALL-CODEX.md) · [Privacy](PRIVACY.md) · [Contributing](CONTRIBUTING.md)
 
 Select an element on a website or a local HTML page. Measure spacing, edit styles and text, then copy a list of selectors, before-and-after values and notes. The extension UI and generated handoff are in Simplified Chinese.
 
@@ -22,7 +20,7 @@ Download **Framekit-Lite-2.1.5-Codex.zip** from Releases. The automatic source a
 
 ## Try it in one minute
 
-1. Open the included [practice page](examples/playground.html). Click the extension icon. The last step highlights the mode switch. Choose 简洁 or 专业 to switch immediately. 完成 dismisses the guide. Replay the tour from **… → 快速上手**.
+1. Enable **Allow access to file URLs** for Framekit Lite and open `examples/playground.html` from the unzipped folder in Chrome. Click the extension icon. The last step highlights the mode switch. Choose 简洁 or 专业 to switch immediately. 完成 dismisses the guide. Replay the tour from **… → 快速上手**.
 2. Pick **Join workshop**. Hold Option or Alt and hover over **Details** to see a 20 px gap when the buttons are on the same row. Click while holding the key to pin the measurement. Esc releases it.
 3. Change H from 36 to 44 and 圆角 from 8 to 22. Drag a numeric label to fine-tune it. Double-click plain text to edit. Hold Space to compare with the original.
 4. Add a note at the bottom of the inspector. Open **修改** to review changes and optionally capture a numbered screenshot. **复制改动点** copies the text. **交给 Codex** opens a prefilled conversation after confirmation.
