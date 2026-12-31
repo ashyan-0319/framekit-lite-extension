@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="stylesheet" href="panel.css" />
+    <title>Framekit Lite</title>
+  </head>
+  <body>
+    <section id="idle" class="empty">
+      ~SquareDashedMousePointer~
+      <h1 id="connectTitle">连接当前页面</h1>
+      <p id="reason">在浏览器工具栏点击 Framekit 图标。</p>
+      <div id="shortcut" hidden></div>
+      <button id="connect" class="primary">~MousePointer2~重新连接</button>
+    </section>
+    <div id="workspace" hidden>
+      <header class="top">
+        <div class="modes" role="group" aria-label="网页交互模式">
+          <button
+            id="pick"
+            class="sel"
+            aria-pressed="true"
+            title="点击选择元素，按住 ⌥ / Alt 测间距"
+          >
+            ~MousePointer2~点选元素
+          </button>
+          <button id="browse" aria-pressed="false" title="直接点击和操作网页 · Esc">
+            ~Hand~操作网页
+          </button>
+        </div>
+        <div class="history" role="group" aria-label="编辑操作">
+          <button
+            id="inspectorMode"
+            popovertarget="inspectorMenu"
+            aria-haspopup="menu"
+            aria-controls="inspectorMenu"
+          >
+            <span>简洁</span>~ChevronDown~
+          </button>
+          <button id="undo" aria-label="撤销" data-hint>~Undo2~</button>
+          <button id="redo" aria-label="重做" data-hint>~Redo2~</button>
+          <button id="original" aria-label="对比原稿" data-hint>~Columns2~</button>
+          <button id="more" popovertarget="menu" aria-label="更多操作与快捷键" data-hint>
+            ~Ellipsis~
+          </button>
+        </div>
+      </header>
+      <div id="inspectorMenu" popover role="menu" aria-label="属性面板">
+        <button role="menuitemradio" data-inspector="simple" tabindex="-1">
+          <span>简洁</span>~Check~<small>尺寸、间距、外观和文字</small>
+        </button>
+        <button role="menuitemradio" data-inspector="full" tabindex="-1">
+          <span>专业</span>~Check~<small>按 Figma 习惯调整布局和效果</small>
+        </button>
+      </div>
+      <div id="menu" popover>
+        <button id="site" hidden>~Globe~<span>记住此站</span></button>
+        <button id="showTour">~BookOpen~快速上手</button>
+        <button id="keys">~Keyboard~快捷键</button>
+        <button id="quit">~X~退出并还原页面</button>
+      </div>
+      <section id="reading" hidden>
+        <div class="head">
+          <span id="kind"></span><span id="lockState"></span>
+          <button id="targetParent" title="目标的父级">~ArrowUpToLine~</button
+          ><button id="copySize" title="复制测量结果">~Copy~</button
+          ><button id="unpin" title="取消固定 Esc">~X~</button>
+        </div>
+        <div id="distance"></div>
+        <div id="pair"></div>
+      </section>
+      <div id="comparison" hidden>
+        ~Columns2~正在查看原稿<button id="return">回到修改稿</button>
+      </div>
+      <main id="rest" aria-label="属性"></main>
+      <section id="list" hidden>
+        <div class="head">
+          <button id="back" title="返回属性">~ChevronLeft~</button>
+          <h1>改动点</h1>
+          <button id="clear">清空草稿</button>
+        </div>
+        <div id="diffRows"></div>
+        <div id="handoff">
+          <label for="intent">补充说明</label>
+          <textarea
+            id="intent"
+            rows="2"
+            placeholder="可选，补充设计意图或适用范围"
+            maxlength="1200"
+          ></textarea>
+          <details id="preview">
+            <summary>预览复制内容 ~ChevronDown~</summary>
+            <pre id="prompt"></pre>
+          </details>
+          <div class="tools">
+            <button id="capture" title="截取当前屏幕内改动区域，可能包含周边内容">
+              ~Camera~<span>编号截图</span>
+            </button>
+            <button id="codex" title="在 Codex 新对话中预填清单">~ArrowUpRight~交给 Codex</button>
+          </div>
+          <div id="picture" hidden>
+            <p id="coverage"></p>
+            <div class="tools">
+              <button id="copyImage">复制图片</button><button id="downloadImage">下载 PNG</button
+              ><button id="discard">移除</button>
+            </div>
+          </div>
+          <p id="tip" hidden>截图仅保留在本次预览，可单独粘贴到 Codex。</p>
+        </div>
+      </section>
+      <footer>
+        <div class="status">
+          <span id="saved">~Check~<small id="note" role="status">本机自动保存</small></span
+          ><button id="webSite" hidden>~Globe~<span></span></button
+          ><button id="export" title="另存 HTML 副本" hidden>~Download~另存 HTML</button>
+        </div>
+        <div class="actions">
+          <button id="review" aria-controls="list">
+            ~ListFilter~修改 <span id="count">0</span></button
+          ><button id="copy" class="primary" title="复制给 AI 的调整说明">~Copy~复制改动点</button>
+        </div>
+        <div id="toast" hidden role="status"></div>
+      </footer>
+    </div>
+    <dialog id="picker" aria-label="选择颜色">
+      <div class="head">
+        <h1>选择颜色</h1>
+        <button id="dismiss" title="关闭 · Esc">~X~</button>
+      </div>
+      <div class="segments" id="colorTabs" role="group" aria-label="选色方式">
+        <button id="tabFree" aria-controls="freeColor">自定义</button>
+        <button id="tabPalette" aria-controls="paletteView">~Palette~ 色板</button>
+      </div>
+      <div id="paletteView" hidden>
+        <input type="file" id="paletteFile" accept=".json,application/json" hidden />
+        <div id="paletteEmpty">
+          ~SwatchBook~
+          <h1>使用团队色板</h1>
+          <p>从本机导入 JSON，或先试用示例色板。<br />色板仅保存在当前浏览器中。</p>
+          <button id="importPalette" class="primary">~Upload~ 导入色板</button>
+          <button id="samplePalette">试用示例色板</button>
+        </div>
+        <div id="paletteBody" hidden>
+          <div class="head">
+            <strong id="paletteName"></strong>
+            <button id="replacePalette" title="替换色板" aria-label="替换色板">~Upload~</button>
+            <button id="savePalette" title="导出 JSON" aria-label="导出 JSON">~Download~</button>
+            <button id="removePalette" title="移除色板" aria-label="移除色板">~Trash2~</button>
+          </div>
+          <label
+            >~Search~<input
+              id="paletteSearch"
+              type="search"
+              placeholder="搜索名称或色值"
+              aria-label="搜索名称或色值"
+          /></label>
+          <div id="swatches" role="group" aria-label="色板颜色"></div>
+          <p id="noColors" hidden>没有匹配的颜色</p>
+        </div>
+        <p id="paletteError" role="alert"></p>
+      </div>
+      <div id="freeColor">
+        <div id="plane" tabindex="0" role="group" aria-label="左右调整饱和度，上下调整明度">
+          <i></i>
+        </div>
+        <div class="channels">
+          <button id="sample" title="吸取屏幕颜色">~Pipette~</button>
+          <i id="sampleColor" class="well"></i>
+          <input type="range" id="hue" min="0" max="360" aria-label="色相" />
+          <input type="range" id="alpha" min="0" max="100" aria-label="不透明度" />
+        </div>
+        <div class="values">
+          <label
+            >Hex<input id="hex" aria-label="十六进制颜色" maxlength="9" spellcheck="false"
+          /></label>
+          <label
+            ><input
+              type="number"
+              id="percent"
+              min="0"
+              max="100"
+              step="any"
+              aria-label="不透明度百分比"
+            />%</label
+          >
+        </div>
+      </div>
+      <div class="colorActions" id="colorActions">
+        <button id="cancelColor">取消</button><button id="applyColor" class="primary">应用</button>
+      </div>
+    </dialog>
+    <div id="actionHint" role="tooltip" hidden></div>
+    <dialog id="transfer" aria-labelledby="sendTitle">
+      <div class="head">
+        <h1 id="sendTitle">交给 Codex</h1>
+        <button id="cancelTransfer" aria-label="关闭">~X~</button>
+      </div>
+      <pre id="brief"></pre>
+      <p>将在桌面端新对话中预填文字。请核对项目后发送。</p>
+      <button id="launch" class="primary">在 Codex 中打开 ~ArrowUpRight~</button>
+    </dialog>
+    <dialog id="tour" aria-labelledby="tourLabel" aria-describedby="tourSlides">
+      <div class="tourHead">
+        <strong id="tourLabel" tabindex="-1">快速上手</strong>
+        <span id="tourIndex"></span>
+        <button id="tourSkip">跳过</button
+        ><button id="tourClose" aria-label="关闭引导" hidden>~X~</button>
+      </div>
+      <div id="tourSlides" aria-live="polite" aria-atomic="true">
+        <section>
+          <div class="tourArt" aria-hidden="true">
+            <div class="tourSample tourSelected">
+              新建项目<span class="tourCursor">~MousePointer2~</span>
+            </div>
+            <div class="tourFields">
+              <span>W <b>104</b></span
+              ><span>H <b>36</b></span>
+            </div>
+          </div>
+          <h2>点选元素，调整样式</h2>
+          <p>点选网页元素，在侧栏调整尺寸和颜色。<br />双击纯文字，还能直接改文案。</p>
+        </section>
+        <section hidden>
+          <div class="tourArt" aria-hidden="true">
+            <div class="tourPair">
+              <div class="tourSample tourTarget">
+                取消<span class="tourCursor">~MousePointer2~</span>
+              </div>
+              <span class="tourGap"><b>24</b></span>
+              <div class="tourSample tourSelected">新建项目</div>
+            </div>
+            <span class="tourKey"><kbd></kbd> ~MousePointer2~ 悬停</span>
+          </div>
+          <h2>测量两个元素的间距</h2>
+          <p>
+            选中一个元素，按住
+            <span id="tourModifier"></span> 把鼠标移到另一个元素上。按住不放，再点击就能固定读数。
+          </p>
+        </section>
+        <section hidden>
+          <div class="tourArt" aria-hidden="true">
+            <div class="tourChanges">
+              <strong>~Layers~ 新建项目</strong>
+              <div>宽度 <del>104</del> ~ArrowRight~ <b>120</b></div>
+              <span>~Copy~ 复制改动点<i class="tourCursor">~MousePointer2~</i></span>
+            </div>
+          </div>
+          <h2>把改动发给 AI 或开发同事</h2>
+          <p>点底部的「复制改动点」，把清单粘贴到对话里。属性末尾的批注也会一起复制。</p>
+        </section>
+        <section hidden id="tourPro">
+          <div class="tourOptions" role="radiogroup" aria-labelledby="tourLabel">
+            <label>
+              <input type="radio" name="tourMode" value="simple" />
+              <span><strong>简洁</strong><small>快速调整尺寸、颜色和文字</small></span>
+            </label>
+            <label>
+              <input type="radio" name="tourMode" value="full" />
+              <span
+                ><strong>专业</strong><small>像在 Figma 中一样调整自动布局、对齐和阴影</small></span
+              >
+            </label>
+          </div>
+        </section>
+      </div>
+      <div class="tourNav">
+        <button id="tourPrev">~ChevronLeft~ 上一步</button>
+        <button id="tourNext" class="primary" autofocus>下一步</button>
+      </div>
+    </dialog>
+    <dialog id="shortcuts" aria-label="快捷键">
+      <div class="head">
+        <h1>快捷键</h1>
+        <button id="closeKeys" aria-label="关闭">~X~</button>
+      </div>
+      <div id="keyRows"></div>
+    </dialog>
+    <template id="welcome">
+      <section class="empty">
+        ~SquareDashedMousePointer~
+        <h1>点选页面上的元素</h1>
+        <p>选中后调整样式，双击可编辑纯文字。</p>
+        <div class="hints"></div>
+        <button class="help">~Keyboard~全部快捷键</button>
+      </section>
+    </template>
+    <input type="file" id="source" accept=".htm,.html" hidden />
+    <script src="panel.js"></script>
+  </body>
+</html>

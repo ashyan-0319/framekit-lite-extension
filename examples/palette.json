@@ -1,0 +1,13 @@
+{
+  "name": "Studio",
+  "colors": {
+    "Action / Primary": "#3857D6",
+    "Action / Hover": "#2C46B2",
+    "Text / Strong": "#182036",
+    "Text / Secondary": "#626D83",
+    "Surface / Canvas": "#F5F7FC",
+    "Status / Success": "#0B8066",
+    "Status / Warning": "#C65A16",
+    "Overlay / Dim": "#18203680"
+  }
+}

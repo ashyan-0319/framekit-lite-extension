@@ -1,0 +1,20 @@
+{
+  "name": "framekit-lite",
+  "private": true,
+  "type": "module",
+  "version": "2.1.5",
+  "license": "MIT",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node test.mjs && node test-handoff.mjs && node test-ruler.mjs && node test-palette.mjs && node test-theme.mjs",
+    "test:browser": "node verify-lite.cjs",
+    "package": "npm run build && python3 package-release.py",
+    "check": "npm test && npm run package && python3 verify-release.py"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12",
+    "lucide": "1.8.0",
+    "parse5": "7.3.0",
+    "prettier": "3.6.2"
+  }
+}

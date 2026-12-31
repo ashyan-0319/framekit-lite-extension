@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Framekit Lite · Playground</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        color: #17213a;
+        background: #f0f3f9;
+        font:
+          15px/1.5 'SF Pro Text',
+          -apple-system,
+          BlinkMacSystemFont,
+          sans-serif;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        padding: 24px;
+      }
+      main {
+        width: min(390px, 100%);
+      }
+      article {
+        overflow: hidden;
+        border-radius: 22px;
+        background: white;
+        box-shadow:
+          0 16px 40px #24385912,
+          0 1px 3px #2438590c;
+      }
+      header {
+        position: relative;
+        height: 166px;
+        overflow: hidden;
+        background: #e1ecfb;
+        isolation: isolate;
+      }
+      header::before {
+        content: '';
+        position: absolute;
+        left: 18%;
+        top: 22%;
+        width: 68px;
+        height: 68px;
+        background: #ff975e;
+        border-radius: 50%;
+      }
+      header i {
+        position: absolute;
+        width: 155%;
+        top: 59%;
+        height: 225%;
+        border-radius: 50%;
+        background: #aec5eb;
+        transform: rotate(-12deg);
+      }
+      header i:nth-child(2) {
+        top: 68%;
+        right: 12%;
+        transform: rotate(17deg);
+        background: #688cdf;
+      }
+      header i:last-child {
+        top: 72%;
+        left: 23%;
+        background: #284fa9;
+      }
+      section {
+        padding: 24px 26px 26px;
+      }
+      small {
+        color: #546381;
+        font-size: 12px;
+        font-weight: 600;
+      }
+      h1 {
+        font-size: 26px;
+        line-height: 1.2;
+        margin: 7px 0 10px;
+        letter-spacing: -0.7px;
+      }
+      p {
+        margin: 0;
+        color: #58647d;
+      }
+      footer {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        margin-top: 24px;
+      }
+      button {
+        border: none;
+        font:
+          600 14px/20px 'SF Pro Text',
+          -apple-system,
+          BlinkMacSystemFont,
+          sans-serif;
+        padding: 0 16px;
+        background: #edf1f8;
+        color: #293655;
+        border-radius: 8px;
+        height: 36px;
+      }
+      #join {
+        background: #17213a;
+        color: white;
+      }
+      aside {
+        text-align: center;
+        font-size: 12px;
+        color: #62708b;
+        margin-top: 20px;
+      }
+      @media (max-width: 390px) {
+        body {
+          padding: 12px;
+        }
+        section {
+          padding: 16px;
+        }
+        button {
+          padding: 0 9px;
+        }
+        footer {
+          flex-wrap: wrap;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <article>
+        <header aria-hidden="true"><i></i><i></i><i></i></header>
+        <section>
+          <small>Workshop &nbsp; / &nbsp; 45 min</small>
+          <h1>Shapes in nature</h1>
+          <p>Turn a landscape into a small collection of shapes, colors and curves.</p>
+          <footer>
+            <button id="join">Join workshop</button><button id="details">Details</button>
+          </footer>
+        </section>
+      </article>
+      <aside>Framekit Lite &nbsp; / &nbsp; Practice page · Sample buttons only</aside>
+    </main>
+  </body>
+</html>

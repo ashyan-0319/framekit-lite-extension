@@ -1,0 +1,25 @@
+// Shared by the panel build, isolated page overlays and annotated exports.
+// These roles never change the inspected page's CSS or an imported palette.
+export const theme = {
+  paper: '#ffffff',
+  ink: '#202020',
+  muted: '#636363',
+  disabled: '#858585',
+  line: '#e8e8e8',
+  field: '#f5f5f5',
+  hover: '#ededed',
+  pressed: '#dedede',
+  primary: '#171717',
+  primaryHover: '#333333',
+  primaryPressed: '#050505',
+  accent: '#0667c8',
+  selected: '#e8f3ff',
+  selectedHover: '#d8eaff',
+  focus: '#087fe7',
+  selection: '#078bf0',
+  textSelection: '#cee6ff',
+  measure: '#e84230',
+  measureLabel: '#c93626',
+  danger: '#b83224',
+  dangerHover: '#fff1ed',
+};
